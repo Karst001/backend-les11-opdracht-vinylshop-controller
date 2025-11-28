@@ -1,22 +1,18 @@
 package nl.novi.vinylshop.entities;
 
-public class Genre {
-    /**
-     * Dit is een mock-model voor de Genre.
-     * In de volgende les ga je hier een echte entiteit voor maken.
-     */
-    private Long id;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "genre")
+public class GenreEntity extends BaseEntity{
+    // define the properties
+    @Column(nullable = false)   //name column is mandatory
     private String name;
     private String description;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
+    //getters and setters
     public String getName() {
         return name;
     }
