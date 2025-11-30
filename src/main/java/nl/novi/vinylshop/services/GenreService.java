@@ -44,6 +44,22 @@ public class GenreService {
         return null;
     }
 
+
+    public GenreEntity updateGenreDbFunction(Long id, GenreEntity genre) {
+        //This method uses a stored function inside the database, it avoids two round trips to the database, just one call is enough, the database function handles the rest
+        //Think big... bol.com, Amazon etc will have 100's of thousands of transactions daily, so is it efficient to have 200,000 calls to the database while it can be done with only 100,000?
+
+        // Call the database function
+        Long updatedId = genreRepository.updateGenreDbFunction( id, genre.getName(), genre.getDescription());
+
+        // Function returns 0 when no row was updated
+        if (updatedId == null || updatedId == 0L) {
+            return null;   // record was not found
+        }
+
+        return genre;  //record was found
+    }
+
     public void deleteGenre(Long id) {
         genreRepository.deleteById(id);
     }

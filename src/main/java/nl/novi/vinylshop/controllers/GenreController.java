@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 
@@ -50,6 +51,16 @@ public class GenreController {
     @PutMapping("/{id}")
     public ResponseEntity<GenreEntity> updateGenre(@PathVariable Long id, @RequestBody GenreEntity genreInput) {
         GenreEntity updated = genreService.updateGenre(id, genreInput);
+        if (updated != null) {  //prepare proper response, provided id may not exist
+            return new ResponseEntity<>(updated, HttpStatus.ACCEPTED);
+        }
+        return new ResponseEntity<>(updated, HttpStatus.NO_CONTENT);
+    }
+
+
+    @PutMapping("/StoredFunctionExample/{id}")
+    public ResponseEntity<GenreEntity> updateGenreDbFunction(@PathVariable Long id, @RequestBody GenreEntity genreInput) {
+        GenreEntity updated = genreService.updateGenreDbFunction(id, genreInput);
         if (updated != null) {  //prepare proper response, provided id may not exist
             return new ResponseEntity<>(updated, HttpStatus.ACCEPTED);
         }
